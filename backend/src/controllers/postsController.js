@@ -1,183 +1,117 @@
-// Shared in-memory posts store for all GET and CRUD endpoints.
-const posts = [
-  {
-    id: 1,
-    title: 'Welcome to CommunityHub',
-    content: 'This is our first community post.',
-    author: 'Stacy'
-  },
-  {
-    id: 2,
-    title: 'Learning Backend Development',
-    content: 'We are building our first API with Express.',
-    author: 'Belinda'
-  }
-];
+const store = require('../data/store');
 
 const getAllPosts = (req, res) => {
-  res.status(200).json({
-    success: true,
-    count: posts.length,
-    data: posts
-  });
+    const { author, search, sort } = req.query;
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit = Math.max(parseInt(req.query.limit) || 10, 1);
+
+    let result = [...store.posts];
+
+    if (author) {
+        result = result.filter(p =>
+            p.author.toLowerCase().includes(author.toLowerCase())
+        );
+    }
+
+    if (search) {
+        result = result.filter(p =>
+            p.title.toLowerCase().includes(search.toLowerCase())
+        );
+    }
+
+    if (sort === 'newest') {
+        result.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    } else if (sort === 'popular') {
+        result.sort((a, b) => b.likes - a.likes);
+    }
+
+    const total = result.length;
+    const start = (page - 1) * limit;
+
+    res.json({
+        posts: result.slice(start, start + limit),
+        pagination: {
+            page,
+            limit,
+            total,
+            pages: Math.ceil(total / limit)
+        }
+    });
 };
 
 const getPostById = (req, res) => {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({
-      success: false,
-      message: 'Invalid post ID'
-    });
-  }
-
-  const post = posts.find(post => post.id === id);
-
-  if (!post) {
-    return res.status(404).json({
-      success: false,
-      message: 'Post not found'
-    });
-  }
-
-  return res.status(200).json({
-    success: true,
-    data: post
-  });
+    const post = store.posts.find(p => p.id === parseInt(req.params.id));
+    if (!post) {
+        return res.status(404).json({ error: 'Post not found' });
+    }
+    res.json(post);
 };
 
 const createPost = (req, res) => {
-  const { title, content, author } = req.body || {};
+    const { title, content, author } = req.body;
 
-  if (
-    typeof title !== 'string' || !title.trim() ||
-    typeof content !== 'string' || !content.trim()
-  ) {
-    return res.status(400).json({
-      success: false,
-      message: 'Title and content are required'
-    });
-  }
+    if (!title || !content || !author) {
+        return res.status(400).json({
+            error: 'title, content and author are required'
+        });
+    }
 
-  const newPost = {
-    id: posts.length ? Math.max(...posts.map(post => post.id)) + 1 : 1,
-    title: title.trim(),
-    content: content.trim(),
-    author: typeof author === 'string' && author.trim() ? author.trim() : 'Anonymous',
-    createdAt: new Date().toISOString()
-  };
+    const newPost = {
+        id: store.nextId++,
+        title,
+        content,
+        author,
+        createdAt: new Date().toISOString(),
+        likes: 0
+    };
 
-  posts.push(newPost);
-
-  return res.status(201).json({
-    success: true,
-    message: 'Post created successfully',
-    data: newPost
-  });
+    store.posts.push(newPost);
+    res.status(201).json(newPost);
 };
 
 const updatePost = (req, res) => {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({
-      success: false,
-      message: 'Invalid post ID'
-    });
-  }
-
-  const post = posts.find(post => post.id === id);
-
-  if (!post) {
-    return res.status(404).json({
-      success: false,
-      message: 'Post not found'
-    });
-  }
-
-  const { title, content, author } = req.body || {};
-  const hasUpdate =
-    title !== undefined || content !== undefined || author !== undefined;
-
-  if (!hasUpdate) {
-    return res.status(400).json({
-      success: false,
-      message: 'Provide at least one field to update'
-    });
-  }
-
-  if (title !== undefined) {
-    if (typeof title !== 'string' || !title.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: 'Title must be a non-empty string'
-      });
+    const index = store.posts.findIndex(p => p.id === parseInt(req.params.id));
+    if (index === -1) {
+        return res.status(404).json({ error: 'Post not found' });
     }
-    post.title = title.trim();
-  }
 
-  if (content !== undefined) {
-    if (typeof content !== 'string' || !content.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: 'Content must be a non-empty string'
-      });
-    }
-    post.content = content.trim();
-  }
+    const { title, content } = req.body;
+    const existing = store.posts[index];
 
-  if (author !== undefined) {
-    if (typeof author !== 'string' || !author.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: 'Author must be a non-empty string'
-      });
-    }
-    post.author = author.trim();
-  }
+    store.posts[index] = {
+        ...existing,
+        title: title || existing.title,
+        content: content || existing.content,
+        updatedAt: new Date().toISOString()
+    };
 
-  post.updatedAt = new Date().toISOString();
-
-  return res.status(200).json({
-    success: true,
-    message: 'Post updated successfully',
-    data: post
-  });
+    res.json(store.posts[index]);
 };
 
 const deletePost = (req, res) => {
-  const id = Number(req.params.id);
+    const index = store.posts.findIndex(p => p.id === parseInt(req.params.id));
+    if (index === -1) {
+        return res.status(404).json({ error: 'Post not found' });
+    }
 
-  if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({
-      success: false,
-      message: 'Invalid post ID'
-    });
-  }
+    store.posts.splice(index, 1);
+    res.status(204).send();
+};
 
-  const postIndex = posts.findIndex(post => post.id === id);
-
-  if (postIndex === -1) {
-    return res.status(404).json({
-      success: false,
-      message: 'Post not found'
-    });
-  }
-
-  const [deletedPost] = posts.splice(postIndex, 1);
-
-  return res.status(200).json({
-    success: true,
-    message: 'Post deleted successfully',
-    data: deletedPost
-  });
+const likePost = (req, res) => {
+    const post = store.posts.find(p => p.id === parseInt(req.params.id));
+    if (!post) {
+        return res.status(404).json({ error: 'Post not found' });
+    }
+    post.likes++;
+    res.json(post);
 };
 
 module.exports = {
-  getAllPosts,
-  getPostById,
-  createPost,
-  updatePost,
-  deletePost
+    getAllPosts,
+    getPostById,
+    createPost,
+    updatePost,
+    deletePost,
+    likePost
 };
