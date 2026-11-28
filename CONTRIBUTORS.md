@@ -305,3 +305,15 @@ Checked on 20 November 2026. These pull requests are open and still need a teamm
 
 **PRs reviewed:** Pending.
 
+### Josphine Moraa
+## Week 9 – Pull Requests Opened and Closed
+
+### Pull Requests I Opened (Now Closed and Merged)
+
+1. [PR #54 – Complete Week 9 React Advanced Features](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/54)
+2. [PR #78 – Add useEffect Practice Components (17.1, 17.2)](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/78)
+
+### Pull Requests Still Open
+
+None for Week 9.
+
