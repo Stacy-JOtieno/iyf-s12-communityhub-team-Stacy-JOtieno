@@ -184,8 +184,28 @@
 - [#3](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/3) - setup contributors
 - [#5](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/5) - Add contents in .oxlintrc.json
 - [#6](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/6) - Add: Task 15.1 Intro component
-- [#42](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/42) - Fix spelling in contributors
+- [#42](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/42) - Fix spelling in CONTRIBUTORS.md
 
+## Week 10
+
+**PRs opened:**
+[#47](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/47) - task15 4.jsx
+- [#85](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/85) - Feature/middleware
+- [#100](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/100)-Add Week 10 Stacy's pull requests in contributors.md
+- [#42](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/42) - Fix spelling in contributors
+- [#101](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/101) - Feature/backend modular structure
+- [#99](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/99) - Your name/feature or fix
+
+
+**PRs merged**
+
+**PRs reviewed and approved**
+- [#85](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/85) - Feature/middleware
+- [#100](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/100)-Add Week 10 Stacy's pull requests in contributors.md
+- [#42](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/42) - Fix spelling in contributors
+- [#101](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/101) - Feature/backend modular structure
+- [#99](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/99) - Your name/feature or fix
+- [#94](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/94) - Add: Task 19.4 in-memory posts API
 
 ### Antony Shisia (@antonyshisia)
 
