@@ -1,11 +1,15 @@
 const express = require('express');
 const router = express.Router();
+const postsRoutes = require('./posts');
 
-router.use('/posts', require('./posts'));
-router.use('/users', require('./users'));
-
+// API health check
 router.get('/health', (req, res) => {
-  res.json({ status: 'OK', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'OK',
+    message: 'CommunityHub API is running',
+    timestamp: new Date().toISOString()
+  });
 });
+router.use(postsRoutes);
 
 module.exports = router;

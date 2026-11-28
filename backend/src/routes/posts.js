@@ -1,13 +1,27 @@
 const express = require('express');
 const router = express.Router();
-const posts = require('../controllers/postsController');
-const validatePost = require('../middleware/validate');
 
-router.get('/', posts.getAllPosts);
-router.get('/:id', posts.getPostById);
-router.post('/', validatePost, posts.createPost);
-router.put('/:id', validatePost, posts.updatePost);
-router.delete('/:id', posts.deletePost);
-router.patch('/:id/like', posts.likePost);
+const {
+  getAllPosts,
+  getPostById,
+  createPost,
+  updatePost,
+  deletePost
+} = require('../controllers/postsController');
+
+// GET /api/posts
+router.get('/posts', getAllPosts);
+
+// GET /api/posts/:id
+router.get('/posts/:id', getPostById);
+
+// POST /api/posts
+router.post('/posts', createPost);
+
+// PUT /api/posts/:id
+router.put('/posts/:id', updatePost);
+
+// DELETE /api/posts/:id
+router.delete('/posts/:id', deletePost);
 
 module.exports = router;

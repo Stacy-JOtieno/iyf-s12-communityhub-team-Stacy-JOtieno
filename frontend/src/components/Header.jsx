@@ -1,4 +1,6 @@
 
+import { Link } from "react-router-dom";
+
 function Header() {
   function scrollToSection(sectionId) {
     document.getElementById(sectionId)?.scrollIntoView({
@@ -11,27 +13,11 @@ function Header() {
     <header className="header">
       <h1>CommunityHub</h1>
 
-      <nav>
-        <a
-          href="#home"
-          onClick={() => scrollToSection('home')}
-        >
-          Home
-        </a>
-
-        <a
-          href="#posts"
-          onClick={() => scrollToSection('posts')}
-        >
-          Posts
-        </a>
-
-        <a
-          href="#about"
-          onClick={() => scrollToSection('about')}
-        >
-          About
-        </a>
+      <nav aria-label="Main navigation">
+        <Link to="/">Home</Link>
+        <Link to="/posts">Posts</Link>
+        <Link to="/create">Create Post</Link>
+        <Link to="/about">About</Link>
       </nav>
     </header>
   );

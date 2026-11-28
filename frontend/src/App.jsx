@@ -1,9 +1,15 @@
-import { useState } from 'react';
-import './App.css';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import Sidebar from './components/Sidebar';
-import CreatePost from './components/CreatePost';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "./App.css";
+
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Sidebar from "./components/Sidebar";
+
+import Home from "./pages/Home";
+import Posts from "./pages/Posts";
+import PostDetail from "./pages/PostDetail";
+import CreatePostPage from "./pages/CreatePostPage";
+import About from "./pages/About";
 
 function App() {
   const [posts, setPosts] = useState([]);
@@ -44,62 +50,28 @@ function App() {
         );
 
   return (
-    <div className="app" id="home">
-      <Header />
+    <BrowserRouter>
+      <div className="app">
+        <Header />
 
-      <main className="main-content">
-        <section className="posts-section" id="posts">
-          <h2>Community Posts</h2>
+        <div className="main-content">
+          <Sidebar />
 
-          <CreatePost onAddPost={handleAddPost} />
+          <main className="page-content">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/posts" element={<Posts />} />
+              <Route path="/posts/:id" element={<PostDetail />} />
+              <Route path="/create" element={<CreatePostPage />} />
+              <Route path="/about" element={<About />} />
+              <Route path="*" element={<h1>Sorry, page not found.</h1>} />
+            </Routes>
+          </main>
+        </div>
 
-          <div className="category-filters">
-            {[
-              'All',
-              'General',
-              'Announcements',
-              'Tech & Coding',
-              'Events',
-            ].map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={
-                  selectedCategory === category ? 'active' : ''
-                }
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          <div className="posts-list">
-            {filteredPosts.length === 0 ? (
-              <p>No posts in this category yet.</p>
-            ) : (
-              filteredPosts.map((post, index) => (
-                <article
-                  className="post-card"
-                  key={post.id || index}
-                >
-                  <h3>{post.title}</h3>
-                  <p>{post.excerpt}</p>
-                  <small>
-                    By {post.author || 'Community Member'}
-                  </small>
-                </article>
-              ))
-            )}
-          </div>
-        </section>
-
-        <Sidebar />
-      </main>
-
-      <div id="about">
         <Footer />
       </div>
-    </div>
+    </BrowserRouter>
   );
 }
 
