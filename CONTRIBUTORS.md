@@ -146,6 +146,30 @@
 - [#76](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/76) - Improve community post filter styling
 - [#78](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/78) - feat: add useEffect practice components (17.1, 17.2)
 
+### Week 10
+
+- **PRs opened**
+
+- [#81](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/81) - feat: add Node.js basics and module exercises
+- [#82](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/82) - Stacy day1
+
+- **PRs merged**
+
+- [#81](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/81) - feat: add Node.js basics and module exercises
+- [#82](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/82) - Stacy day1
+
+- **PRs reviewed and approved**
+
+- [#85](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/85) - Feature/middleware
+- [#86](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/86) - Docs: add Antony Shisia Week 10 contributions
+- [#92](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/92) - Add Day 1 hello server with Express setup
+- [#93](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/93) - Add Day 2 — User API
+- [#96](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/96) - Add day 3: query filtering
+- [#97](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/97) - Stephenmuchemi091 dot day 5
+- [#98](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/98) - Stephenmuchemi091 dot day 4
+- [#99](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/99) - Your name/feature or fix
+
+
 ### Stephen Muchemi (@Stephenmuchemi091-dot)
 
 - **PRs opened**
