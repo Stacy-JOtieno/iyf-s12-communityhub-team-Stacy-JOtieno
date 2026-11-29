@@ -146,6 +146,30 @@
 - [#76](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/76) - Improve community post filter styling
 - [#78](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/78) - feat: add useEffect practice components (17.1, 17.2)
 
+### Week 10
+
+- **PRs opened**
+
+- [#81](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/81) - feat: add Node.js basics and module exercises
+- [#82](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/82) - Stacy day1
+
+- **PRs merged**
+
+- [#81](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/81) - feat: add Node.js basics and module exercises
+- [#82](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/82) - Stacy day1
+
+- **PRs reviewed and approved**
+
+- [#85](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/85) - Feature/middleware
+- [#86](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/86) - Docs: add Antony Shisia Week 10 contributions
+- [#92](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/92) - Add Day 1 hello server with Express setup
+- [#93](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/93) - Add Day 2 — User API
+- [#96](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/96) - Add day 3: query filtering
+- [#97](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/97) - Stephenmuchemi091 dot day 5
+- [#98](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/98) - Stephenmuchemi091 dot day 4
+- [#99](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/99) - Your name/feature or fix
+
+
 ### Stephen Muchemi (@Stephenmuchemi091-dot)
 
 - **PRs opened**
@@ -160,8 +184,28 @@
 - [#3](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/3) - setup contributors
 - [#5](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/5) - Add contents in .oxlintrc.json
 - [#6](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/6) - Add: Task 15.1 Intro component
-- [#42](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/42) - Fix spelling in contributors
+- [#42](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/42) - Fix spelling in CONTRIBUTORS.md
 
+## Week 10
+
+**PRs opened:**
+[#47](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/47) - task15 4.jsx
+- [#85](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/85) - Feature/middleware
+- [#100](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/100)-Add Week 10 Stacy's pull requests in contributors.md
+- [#42](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/42) - Fix spelling in contributors
+- [#101](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/101) - Feature/backend modular structure
+- [#99](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/99) - Your name/feature or fix
+
+
+**PRs merged**
+
+**PRs reviewed and approved**
+- [#85](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/85) - Feature/middleware
+- [#100](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/100)-Add Week 10 Stacy's pull requests in contributors.md
+- [#42](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/42) - Fix spelling in contributors
+- [#101](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/101) - Feature/backend modular structure
+- [#99](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/99) - Your name/feature or fix
+- [#94](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/94) - Add: Task 19.4 in-memory posts API
 
 ### Antony Shisia (@antonyshisia)
 
@@ -261,3 +305,23 @@ Checked on 20 November 2026. These pull requests are open and still need a teamm
 
 **PRs reviewed:** Pending.
 
+## Week 10 – Carlos Adenge
+
+**PRs I opened:**
+- [#89](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/89) – Add practice server for CommunityHub API
+- [#90](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/90) – Add modules-practice.js for fs and path module usage
+- [#91](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/91) – Implement simple in-memory posts API with Express
+- [#92](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/92) – Add Day 1 hello server with Express setup
+- [#93](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/93) – Add Day 2 — User API
+
+**PRs I reviewed:**
+- [105](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/105)
+- [94](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/94)
+
+**What I contributed:**
+- Node.js basics (`hello.js`)
+- Built-in modules practice (`modules-practice.js`)
+- Express practice server (`server-practice.js`)
+- In-memory Posts API practice (`posts-practice.js`)
+- Day 1 Hello Server daily challenge
+- Day 2 User API daily challenge
