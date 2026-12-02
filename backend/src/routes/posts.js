@@ -8,6 +8,11 @@ const {
   updatePost,
   deletePost
 } = require('../controllers/postsController');
+const {
+  getComments,
+  createComment,
+  deleteComment
+} = require('../controllers/commentsController');
 
 // GET /api/posts
 router.get('/posts', getAllPosts);
@@ -23,5 +28,10 @@ router.put('/posts/:id', updatePost);
 
 // DELETE /api/posts/:id
 router.delete('/posts/:id', deletePost);
+
+// Task 21.4 — comments belong to one post.
+router.get('/posts/:postId/comments', getComments);
+router.post('/posts/:postId/comments', createComment);
+router.delete('/posts/:postId/comments/:commentId', deleteComment);
 
 module.exports = router;
