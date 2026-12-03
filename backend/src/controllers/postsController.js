@@ -174,10 +174,14 @@ const deletePost = (req, res) => {
   });
 };
 
+// Task 22.3 — admin-only route. Ownership checks stay on the normal delete.
+const forceDelete = (req, res) => deletePost(req, res);
+
 module.exports = {
   getAllPosts,
   getPostById,
   createPost,
   updatePost,
-  deletePost
+  deletePost,
+  forceDelete
 };

@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
 
 const userSchema = new mongoose.Schema({
     username: {
@@ -25,6 +27,10 @@ const userSchema = new mongoose.Schema({
     }
 });
 
+userSchema.pre('save', async function () {
+  if (!this.isModified('password')) {
+    return;
+  }
 // Hash password before saving
 userSchema.pre('save', async function () {
     if (!this.isModified('password')) return;
@@ -33,6 +39,9 @@ userSchema.pre('save', async function () {
 });
 
 // Compare password during login
+userSchema.methods.comparePassword = async function comparePassword(candidatePassword) {
+  return bcrypt.compare(candidatePassword, this.password);
+};
 userSchema.methods.comparePassword = async function (candidatePassword) {
     return bcrypt.compare(candidatePassword, this.password);
 };
