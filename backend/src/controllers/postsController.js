@@ -2,7 +2,6 @@
 const mongoose = require('mongoose');
 const Post = require('../models/Post');
 
-// GET all posts
 const getAllPosts = async (req, res, next) => {
   try {
     const posts = await Post.find()
@@ -19,7 +18,6 @@ const getAllPosts = async (req, res, next) => {
   }
 };
 
-// GET a single post by ID
 const getPostById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -50,7 +48,6 @@ const getPostById = async (req, res, next) => {
   }
 };
 
-// CREATE a post
 const createPost = async (req, res, next) => {
   try {
     const { title, content, tags } = req.body || {};
@@ -85,7 +82,6 @@ const createPost = async (req, res, next) => {
   }
 };
 
-// UPDATE a post (owner only)
 const updatePost = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -158,7 +154,6 @@ const updatePost = async (req, res, next) => {
   }
 };
 
-// Shared delete logic
 const removePost = async (req, res, next, enforceOwnership = true) => {
   try {
     const { id } = req.params;
@@ -206,7 +201,6 @@ const deletePost = (req, res, next) => {
   return removePost(req, res, next, true);
 };
 
-// Force delete (admin-only route, enforced in posts.js)
 const forceDelete = (req, res, next) => {
   return removePost(req, res, next, false);
 };

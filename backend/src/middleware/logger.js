@@ -1,6 +1,3 @@
-// Task 20.1 — log the method, URL, timestamp, status, and response time.
-// Day 4 bonus — append the same line to backend/logs/requests.log.
-// Status and duration are only known once the response finishes.
 
 const fs = require('fs');
 const path = require('path');
@@ -15,6 +12,7 @@ function logger(req, res, next) {
   res.on('finish', () => {
     const durationMs = Date.now() - start;
     const line = `${timestamp} ${req.method} ${req.originalUrl} ${res.statusCode} ${durationMs}ms`;
+
     console.log(line);
 
     try {

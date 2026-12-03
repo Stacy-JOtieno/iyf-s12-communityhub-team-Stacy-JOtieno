@@ -1,4 +1,3 @@
-
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 
@@ -19,19 +18,32 @@ const register = async (req, res, next) => {
     const { username, email, password } = req.body;
 
     // Validate input
-    if (!username || !email || !password) {
-      return res.status(400).json({
-        error: 'Please provide username, email and password'
-      });
-    }
+if (!username || !email || !password) {
+  return res.status(400).json({
+    error: 'Please provide username, email and password'
+  });
+}
+
+// Validate email format
+const emailRegex = /^\S+@\S+\.\S+$/;
+
+if (!emailRegex.test(email.trim())) {
+  return res.status(400).json({
+    error: 'Please provide a valid email address'
+  });
+}
+
+// Normalize input
+const normalizedEmail = email.toLowerCase().trim();
+const normalizedUsername = username.trim();
 
     // Check if user already exists
-    const existingUser = await User.findOne({
-      $or: [
-        { email: email.toLowerCase().trim() },
-        { username: username.trim() }
-      ]
-    });
+ const existingUser = await User.findOne({
+  $or: [
+    { email: normalizedEmail },
+    { username: normalizedUsername }
+  ]
+});
 
     if (existingUser) {
       return res.status(400).json({
@@ -41,10 +53,10 @@ const register = async (req, res, next) => {
 
     // Create user
     const user = new User({
-      username,
-      email,
-      password
-    });
+  username: normalizedUsername,
+  email: normalizedEmail,
+  password
+});
 
     await user.save();
 
