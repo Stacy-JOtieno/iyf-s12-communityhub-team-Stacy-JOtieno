@@ -257,7 +257,13 @@ Checked on 20 November 2026. These pull requests are open and still need a teamm
 - Registered the Posts router in the main API router.
 - Tested both GET endpoints and their error responses.
 
-**PRs opened:** Pending.
+**PRs opened:**
+- [#84 – feat: add posts read API](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/84)
 
-**PRs reviewed:** Pending.
+**PRs merged:**
+- [#84 – feat: add posts read API](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/84)
 
+**PRs reviewed and approved:**
+- [#83](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/83)
+- [#93](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/93)
+- [#94](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/94)
