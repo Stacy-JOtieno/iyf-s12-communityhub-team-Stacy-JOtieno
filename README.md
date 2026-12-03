@@ -80,6 +80,10 @@ Run the frontend tests using:
 npm test
 ```
 
+## SQL vs NoSQL
+
+Choose SQL when data is structured, relationships and constraints matter, and queries need reliable joins or transactions. Choose NoSQL when a document-oriented model fits better or data shapes change frequently; the SQLite exercise is in [sql-fundamentals.sql](backend/exercises/stephenmuchemi091-dot/sql-fundamentals.sql).
+
 ## Accessibility
 
 ### Lighthouse Accessibility Audit
