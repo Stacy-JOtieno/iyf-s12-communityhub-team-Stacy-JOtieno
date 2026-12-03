@@ -1,3 +1,5 @@
+const mongoose = require('mongoose');
+const Post = require('../models/Post');
 // Shared in-memory posts store for all GET and CRUD endpoints.
 const posts = [
   {
@@ -14,12 +16,20 @@ const posts = [
   }
 ];
 
-const getAllPosts = (req, res) => {
-  res.status(200).json({
-    success: true,
-    count: posts.length,
-    data: posts
-  });
+const getAllPosts = async (req, res, next) => {
+  try {
+    const posts = await Post.find()
+      .populate('author', 'username')
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      count: posts.length,
+      data: posts
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 const getPostById = (req, res) => {
