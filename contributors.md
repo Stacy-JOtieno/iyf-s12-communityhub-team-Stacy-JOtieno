@@ -261,6 +261,27 @@ Checked on 20 November 2026. These pull requests are open and still need a teamm
 
 - **Issues closed:** None yet.
 
+#### Week 11
+
+Member 4, middleware owner. Branch: [antonyshisia/week-11-relationships-auth](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/tree/antonyshisia/week-11-relationships-auth).
+
+- **Contributions:**
+  - Task 21.4: posts and comments relationship in `backend/src/models/Post.js`, `backend/src/models/Comment.js`, and `backend/src/controllers/commentsController.js`.
+  - Task 22.3: JWT `protect`, `optionalAuth`, and `restrictTo` in `backend/src/middleware/auth.js`. Creating, updating, and deleting a post requires a Bearer token. `DELETE /api/posts/:id/force` is admin only.
+
+- **Commits:**
+  - [19cb0cd](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/commit/19cb0cde98bdb1a04289c48fdd7eee3a4a99d8de) - Add: Task 21.4 posts and comments relationship.
+  - [5ceab84](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/commit/5ceab842008c7fcfd9c5642679519e295dd89359) - Add: Task 22.3 JWT auth middleware.
+
+- **PRs opened:**
+  - [#110](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/110) - Task 21.4 relationships and Task 22.3 auth middleware.
+
+- **PRs merged:** None yet.
+
+- **PRs reviewed:** None for Week 11.
+
+- **Issues closed:** None yet.
+
 ### Belinda May (@Belinda-May)
 
 #### Week 9
