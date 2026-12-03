@@ -345,7 +345,13 @@ Member 4, middleware owner. Branch: [antonyshisia/week-11-relationships-auth](ht
 - Registered the Posts router in the main API router.
 - Tested both GET endpoints and their error responses.
 
-**PRs opened:** Pending.
+**PRs opened:**
+- [#84 – feat: add posts read API](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/84)
 
-**PRs reviewed:** Pending.
+**PRs merged:**
+- [#84 – feat: add posts read API](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/84)
 
+**PRs reviewed and approved:**
+- [#83](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/83)
+- [#93](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/93)
+- [#94](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/94)
