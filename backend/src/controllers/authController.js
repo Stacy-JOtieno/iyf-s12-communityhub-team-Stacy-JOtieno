@@ -12,59 +12,60 @@ const generateToken = (userId) => {
   );
 };
 
+
 // Register new user
 const register = async (req, res, next) => {
   try {
     const { username, email, password } = req.body;
 
-    // Validate input
-if (!username || !email || !password) {
-  return res.status(400).json({
-    error: 'Please provide username, email and password'
-  });
-}
+    // Validate required fields
+    if (!username || !email || !password) {
+      return res.status(400).json({
+        error: 'Please provide username, email and password'
+      });
+    }
 
-// Validate email format
-const emailRegex = /^\S+@\S+\.\S+$/;
+    // Validate email format
+    const emailRegex = /^\S+@\S+\.\S+$/;
 
-if (!emailRegex.test(email.trim())) {
-  return res.status(400).json({
-    error: 'Please provide a valid email address'
-  });
-}
+    if (!emailRegex.test(email.trim())) {
+      return res.status(400).json({
+        error: 'Please provide a valid email address'
+      });
+    }
 
-// Normalize input
-const normalizedEmail = email.toLowerCase().trim();
-const normalizedUsername = username.trim();
+    // Normalize input
+    const normalizedEmail = email.toLowerCase().trim();
+    const normalizedUsername = username.trim();
 
-    // Check if user already exists
- const existingUser = await User.findOne({
-  $or: [
-    { email: normalizedEmail },
-    { username: normalizedUsername }
-  ]
-});
+    // Check for existing user
+    const existingUser = await User.findOne({
+      $or: [
+        { email: normalizedEmail },
+        { username: normalizedUsername }
+      ]
+    });
 
     if (existingUser) {
-      return res.status(400).json({
+      return res.status(409).json({
         error: 'User with this email or username already exists'
       });
     }
 
     // Create user
     const user = new User({
-  username: normalizedUsername,
-  email: normalizedEmail,
-  password
-});
+      username: normalizedUsername,
+      email: normalizedEmail,
+      password
+    });
 
     await user.save();
 
-    // Generate token
+    // Generate JWT token
     const token = generateToken(user._id);
 
-    // Send response
-    res.status(201).json({
+    // Return response
+    return res.status(201).json({
       message: 'User registered successfully',
       token,
       user: {
@@ -84,7 +85,7 @@ const normalizedUsername = username.trim();
     }
 
     if (error.code === 11000) {
-      return res.status(400).json({
+      return res.status(409).json({
         error: 'Username or email already exists'
       });
     }
