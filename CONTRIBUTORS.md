@@ -345,6 +345,7 @@ Member 4, middleware owner. Checked on 3 December 2026. This is the Week 11 entr
 
 - **PRs opened:**
   - [#110](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/110) - Task 21.4 relationships and Task 22.3 auth middleware.
+  - [#113](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/113) - Week 11 contributors entry.
 
 - **PRs merged:**
   - [#110](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/110) - Task 21.4 relationships and Task 22.3 auth middleware.
