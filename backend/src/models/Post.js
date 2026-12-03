@@ -15,9 +15,10 @@ const postSchema = new mongoose.Schema({
     required: [true, 'Content is required'],
     minlength: [10, 'Content must be at least 10 characters']
   },
-  author: {
-    type: String,
-    required: [true, 'Author is required']
+    author: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true
   },
   likes: {
     type: Number,
