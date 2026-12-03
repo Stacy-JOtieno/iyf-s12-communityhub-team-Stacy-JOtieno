@@ -48,7 +48,14 @@ const getPostById = (req, res) => {
 };
 
 const createPost = (req, res) => {
-  const { title, content, author } = req.body || {};
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Please log in to create a post'
+    });
+  }
+
+  const { title, content } = req.body || {};
 
   if (
     typeof title !== 'string' || !title.trim() ||
@@ -59,6 +66,24 @@ const createPost = (req, res) => {
       message: 'Title and content are required'
     });
   }
+
+  const newPost = {
+    id: posts.length ? Math.max(...posts.map(post => post.id)) + 1 : 1,
+    title: title.trim(),
+    content: content.trim(),
+    author: req.user.username,
+    authorId: String(req.user.id || req.user._id),
+    createdAt: new Date().toISOString()
+  };
+
+  posts.push(newPost);
+
+  return res.status(201).json({
+    success: true,
+    message: 'Post created successfully',
+    data: newPost
+  });
+};
 
   const newPost = {
     id: posts.length ? Math.max(...posts.map(post => post.id)) + 1 : 1,
@@ -75,7 +100,7 @@ const createPost = (req, res) => {
     message: 'Post created successfully',
     data: newPost
   });
-};
+
 
 const updatePost = (req, res) => {
   const id = Number(req.params.id);
@@ -96,9 +121,35 @@ const updatePost = (req, res) => {
     });
   }
 
-  const { title, content, author } = req.body || {};
-  const hasUpdate =
-    title !== undefined || content !== undefined || author !== undefined;
+  
+
+// Check whether the logged-in user owns the post
+// or has administrator privileges.
+if (!req.user) {
+  return res.status(401).json({
+    success: false,
+    message: 'Please log in to edit this post'
+  });
+}
+
+const currentUserId = String(req.user.id || req.user._id);
+
+const isOwner = post.authorId
+  ? String(post.authorId) === currentUserId
+  : post.author === req.user.username;
+
+const isAdmin = req.user.role === 'admin';
+
+if (!isOwner && !isAdmin) {
+  return res.status(403).json({
+    success: false,
+    message: 'You are not authorized to edit this post'
+  });
+}
+
+  const { title, content } = req.body || {};
+  const hasUpdate = 
+   title !== undefined || content !== undefined;
 
   if (!hasUpdate) {
     return res.status(400).json({
@@ -127,16 +178,7 @@ const updatePost = (req, res) => {
     post.content = content.trim();
   }
 
-  if (author !== undefined) {
-    if (typeof author !== 'string' || !author.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: 'Author must be a non-empty string'
-      });
-    }
-    post.author = author.trim();
-  }
-
+  
   post.updatedAt = new Date().toISOString();
 
   return res.status(200).json({
