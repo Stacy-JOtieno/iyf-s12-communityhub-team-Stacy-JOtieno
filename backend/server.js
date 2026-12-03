@@ -1,29 +1,23 @@
+
 require('dotenv').config();
 
-const mongoose = require('mongoose');
 const app = require('./src/app');
+const connectDB = require('./src/config/database');
 
 const PORT = process.env.PORT || 3000;
-const MONGODB_URI = process.env.MONGODB_URI;
 
-async function startServer() {
+const startServer = async () => {
   try {
-    if (!MONGODB_URI) {
-      throw new Error('MONGODB_URI is missing from .env');
-    }
-
-    await mongoose.connect(MONGODB_URI);
-
-    console.log('MongoDB connected successfully!');
+    await connectDB();
 
     app.listen(PORT, () => {
       console.log(`Server running at http://localhost:${PORT}`);
       console.log(`Running in ${process.env.NODE_ENV || 'development'} mode`);
     });
   } catch (error) {
-    console.error('Database connection failed:', error.message);
+    console.error('Failed to start server:', error.message);
     process.exit(1);
   }
-}
+};
 
 startServer();
