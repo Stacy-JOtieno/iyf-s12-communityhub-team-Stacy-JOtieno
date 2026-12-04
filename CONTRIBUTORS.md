@@ -363,6 +363,18 @@ Member 4, middleware owner. Branch: [antonyshisia/week-11-relationships-auth](ht
 **PRs merged:**
 - [#84 – feat: add posts read API](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/84)
 
+### Josphine Moraa
+## Week 9 – Pull Requests Opened and Closed
+
+### Pull Requests I Opened (Now Closed and Merged)
+
+1. [PR #54 – Complete Week 9 React Advanced Features](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/54)
+2. [PR #78 – Add useEffect Practice Components (17.1, 17.2)](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/78)
+
+### Pull Requests Still Open
+
+None for Week 9.
+
 **PRs reviewed and approved:**
 - [#83](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/83)
 - [#93](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/93)
