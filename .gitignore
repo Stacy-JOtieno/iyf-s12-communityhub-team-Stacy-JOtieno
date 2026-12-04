@@ -1,1 +1,4 @@
-
+node_modules/
+communityhub.db
+*.db
+.env 

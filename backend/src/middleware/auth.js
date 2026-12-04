@@ -22,7 +22,9 @@ const protect = async (req, res, next) => {
       });
     }
 
-    req.user = user;
+    const safeUser = user.toObject({ virtuals: true });
+    delete safeUser.password;
+    req.user = safeUser;
     next();
   } catch (error) {
     if (error.name === 'JsonWebTokenError') {

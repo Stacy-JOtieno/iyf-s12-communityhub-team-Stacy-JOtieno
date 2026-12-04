@@ -206,6 +206,18 @@
 - [#101](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/101) - Feature/backend modular structure
 - [#99](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/99) - Your name/feature or fix
 - [#94](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/94) - Add: Task 19.4 in-memory posts API
+- [#117](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/117) - Add MongoDB connection and test routes- #117
+- [#114](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/114) - Fix user model and authentication middleware- #114
+- [#111](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/111) - Docs/belinda week10 contributors- #111
+- [#110](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/110) - Add: Task 21.4 relationships and Task 22.3 auth middleware
+- [#109](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/109) - Stacy task22.2- #109
+- [#105](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/105) - Feature/day3 query filtering- #105
+- [#103](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/103) - Add task 19.3- #103
+- [#101](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/101) - Feature/backend modular structure
+- [#113](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/113) - Docs: add Antony Shisia Week 11 marking entry- #113
+- [#104](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/104) - Update CONTRIBUTORS.md with Week 9 contributions
+- [#119](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/119) - Make changes t the Authcontroller.js- #119
+
 
 ### Antony Shisia (@antonyshisia)
 
