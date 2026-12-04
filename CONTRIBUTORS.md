@@ -169,6 +169,30 @@
 - [#98](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/98) - Stephenmuchemi091 dot day 4
 - [#99](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/99) - Your name/feature or fix
 
+### Week 11
+
+- **PRs opened**
+
+- [#107](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/107) - feat: configure MongoDB database connection
+- [#108](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/108) - Stacy task22.1
+- [#109](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/109) - Stacy task22.2
+- [#119](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/119) - Make changes t the Authcontroller.js
+
+- **PRs merged**
+
+- [#107](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/107) - feat: configure MongoDB database connection
+- [#108](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/108) - Stacy task22.1
+- [#109](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/109) - Stacy task22.2
+- [#119](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/119) - Make changes t the Authcontroller.js
+
+- **PRs reviewed and approved**
+
+- [#110](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/110) - Add: Task 21.4 relationships and Task 22.3 auth middleware
+- [#112](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/112) - Stephenmuchemi091 dot task21
+- [#114](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/114) - Fix user model and authentication middleware
+- [#115](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/115) - Readme.md
+- [#116](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/116) - Add authContoller.js day-2
+- [#121](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/121) - Feature/week 11 databases auth
 
 ### Stephen Muchemi (@Stephenmuchemi091-dot)
 
