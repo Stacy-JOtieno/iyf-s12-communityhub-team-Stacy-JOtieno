@@ -1,177 +1,208 @@
-// Shared in-memory posts store for all GET and CRUD endpoints.
-const posts = [
-  {
-    id: 1,
-    title: 'Welcome to CommunityHub',
-    content: 'This is our first community post.',
-    author: 'Stacy'
-  },
-  {
-    id: 2,
-    title: 'Learning Backend Development',
-    content: 'We are building our first API with Express.',
-    author: 'Belinda'
-  }
-];
 
-const getAllPosts = (req, res) => {
-  res.status(200).json({
-    success: true,
-    count: posts.length,
-    data: posts
-  });
+const mongoose = require('mongoose');
+const Post = require('../models/Post');
+
+const getAllPosts = async (req, res, next) => {
+  try {
+    const posts = await Post.find()
+      .populate('author', 'username')
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      count: posts.length,
+      data: posts
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
-const getPostById = (req, res) => {
-  const id = Number(req.params.id);
+const getPostById = async (req, res, next) => {
+  try {
+    const { id } = req.params;
 
-  if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({
-      success: false,
-      message: 'Invalid post ID'
-    });
-  }
-
-  const post = posts.find(post => post.id === id);
-
-  if (!post) {
-    return res.status(404).json({
-      success: false,
-      message: 'Post not found'
-    });
-  }
-
-  return res.status(200).json({
-    success: true,
-    data: post
-  });
-};
-
-const createPost = (req, res) => {
-  const { title, content, author } = req.body || {};
-
-  if (
-    typeof title !== 'string' || !title.trim() ||
-    typeof content !== 'string' || !content.trim()
-  ) {
-    return res.status(400).json({
-      success: false,
-      message: 'Title and content are required'
-    });
-  }
-
-  const newPost = {
-    id: posts.length ? Math.max(...posts.map(post => post.id)) + 1 : 1,
-    title: title.trim(),
-    content: content.trim(),
-    author: typeof author === 'string' && author.trim() ? author.trim() : 'Anonymous',
-    createdAt: new Date().toISOString()
-  };
-
-  posts.push(newPost);
-
-  return res.status(201).json({
-    success: true,
-    message: 'Post created successfully',
-    data: newPost
-  });
-};
-
-const updatePost = (req, res) => {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({
-      success: false,
-      message: 'Invalid post ID'
-    });
-  }
-
-  const post = posts.find(post => post.id === id);
-
-  if (!post) {
-    return res.status(404).json({
-      success: false,
-      message: 'Post not found'
-    });
-  }
-
-  const { title, content, author } = req.body || {};
-  const hasUpdate =
-    title !== undefined || content !== undefined || author !== undefined;
-
-  if (!hasUpdate) {
-    return res.status(400).json({
-      success: false,
-      message: 'Provide at least one field to update'
-    });
-  }
-
-  if (title !== undefined) {
-    if (typeof title !== 'string' || !title.trim()) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: 'Title must be a non-empty string'
+        message: 'Invalid post ID'
       });
     }
-    post.title = title.trim();
-  }
 
-  if (content !== undefined) {
-    if (typeof content !== 'string' || !content.trim()) {
-      return res.status(400).json({
+    const post = await Post.findById(id)
+      .populate('author', 'username');
+
+    if (!post) {
+      return res.status(404).json({
         success: false,
-        message: 'Content must be a non-empty string'
+        message: 'Post not found'
       });
     }
-    post.content = content.trim();
+
+    return res.status(200).json({
+      success: true,
+      data: post
+    });
+  } catch (error) {
+    next(error);
   }
-
-  if (author !== undefined) {
-    if (typeof author !== 'string' || !author.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: 'Author must be a non-empty string'
-      });
-    }
-    post.author = author.trim();
-  }
-
-  post.updatedAt = new Date().toISOString();
-
-  return res.status(200).json({
-    success: true,
-    message: 'Post updated successfully',
-    data: post
-  });
 };
 
-const deletePost = (req, res) => {
-  const id = Number(req.params.id);
+const createPost = async (req, res, next) => {
+  try {
+    const { title, content, tags } = req.body || {};
 
-  if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({
-      success: false,
-      message: 'Invalid post ID'
+    if (
+      typeof title !== 'string' || !title.trim() ||
+      typeof content !== 'string' || !content.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Title and content are required'
+      });
+    }
+
+    const newPost = new Post({
+      title: title.trim(),
+      content: content.trim(),
+      author: req.user._id,
+      tags: tags || []
     });
-  }
 
-  const postIndex = posts.findIndex(post => post.id === id);
+    await newPost.save();
+    await newPost.populate('author', 'username email');
 
-  if (postIndex === -1) {
-    return res.status(404).json({
-      success: false,
-      message: 'Post not found'
+    return res.status(201).json({
+      success: true,
+      message: 'Post created successfully',
+      data: newPost
     });
+  } catch (error) {
+    next(error);
   }
+};
 
-  const [deletedPost] = posts.splice(postIndex, 1);
+const updatePost = async (req, res, next) => {
+  try {
+    const { id } = req.params;
 
-  return res.status(200).json({
-    success: true,
-    message: 'Post deleted successfully',
-    data: deletedPost
-  });
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid post ID'
+      });
+    }
+
+    const post = await Post.findById(id);
+
+    if (!post) {
+      return res.status(404).json({
+        success: false,
+        message: 'Post not found'
+      });
+    }
+
+    if (post.author.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: 'You can only update your own posts'
+      });
+    }
+
+    const { title, content, tags } = req.body || {};
+
+    if (title !== undefined) {
+      if (typeof title !== 'string' || !title.trim()) {
+        return res.status(400).json({
+          success: false,
+          message: 'Title must be a non-empty string'
+        });
+      }
+      post.title = title.trim();
+    }
+
+    if (content !== undefined) {
+      if (typeof content !== 'string' || !content.trim()) {
+        return res.status(400).json({
+          success: false,
+          message: 'Content must be a non-empty string'
+        });
+      }
+      post.content = content.trim();
+    }
+
+    if (tags !== undefined) {
+      if (!Array.isArray(tags)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Tags must be an array'
+        });
+      }
+      post.tags = tags;
+    }
+
+    await post.save();
+    await post.populate('author', 'username email');
+
+    return res.status(200).json({
+      success: true,
+      message: 'Post updated successfully',
+      data: post
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const removePost = async (req, res, next, enforceOwnership = true) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid post ID'
+      });
+    }
+
+    const post = await Post.findById(id);
+
+    if (!post) {
+      return res.status(404).json({
+        success: false,
+        message: 'Post not found'
+      });
+    }
+
+    if (
+      enforceOwnership &&
+      post.author.toString() !== req.user._id.toString()
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: 'You can only delete your own posts'
+      });
+    }
+
+    await post.deleteOne();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Post deleted successfully',
+      data: post
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// DELETE a post (owner only)
+const deletePost = (req, res, next) => {
+  return removePost(req, res, next, true);
+};
+
+const forceDelete = (req, res, next) => {
+  return removePost(req, res, next, false);
 };
 
 module.exports = {
@@ -179,5 +210,6 @@ module.exports = {
   getPostById,
   createPost,
   updatePost,
-  deletePost
+  deletePost,
+  forceDelete
 };

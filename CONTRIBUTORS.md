@@ -206,6 +206,18 @@
 - [#101](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/101) - Feature/backend modular structure
 - [#99](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/99) - Your name/feature or fix
 - [#94](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/94) - Add: Task 19.4 in-memory posts API
+- [#117](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/117) - Add MongoDB connection and test routes- #117
+- [#114](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/114) - Fix user model and authentication middleware- #114
+- [#111](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/111) - Docs/belinda week10 contributors- #111
+- [#110](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/110) - Add: Task 21.4 relationships and Task 22.3 auth middleware
+- [#109](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/109) - Stacy task22.2- #109
+- [#105](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/105) - Feature/day3 query filtering- #105
+- [#103](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/103) - Add task 19.3- #103
+- [#101](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/101) - Feature/backend modular structure
+- [#113](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/113) - Docs: add Antony Shisia Week 11 marking entry- #113
+- [#104](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/104) - Update CONTRIBUTORS.md with Week 9 contributions
+- [#119](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/119) - Make changes t the Authcontroller.js- #119
+
 
 ### Antony Shisia (@antonyshisia)
 
@@ -261,6 +273,50 @@ Checked on 20 November 2026. These pull requests are open and still need a teamm
 
 - **Issues closed:** None yet.
 
+#### Week 10
+
+Member 4, middleware owner. Branch: [feature/middleware](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/tree/feature/middleware). Checked on 27 November 2026. The branch is pushed. A pull request is not open yet.
+
+- **Contributions:**
+  - Task 20.1: logger, request-time, and `requireAuth` middleware in `backend/src/middleware/`.
+  - Task 20.1 exercises in `backend/exercises/antonyshisia/task-20-1-middleware.js`: logger, request time, JSON and form bodies, static files, and auth on `/api/protected` and `/api/admin`.
+  - Daily Challenge Day 4: the logger records method, URL, timestamp, and response time, and writes each line to `backend/logs/requests.log`.
+
+- **Commits:**
+  - [f37ef5b](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/commit/f37ef5b9bc266255277759078bd38652c5052ded) - Add: Task 20.1 logger, request time, and auth middleware.
+  - [22adfd7](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/commit/22adfd7fd5f2ccc53638389cee04e9929aecbb06) - Add: Task 20.1 middleware exercises.
+  - [070a3db](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/commit/070a3db73a9f83fd04e9b09035188250647eeba6) - Add: Day 4 logger writes request logs to a file.
+  - [dfa269f](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/commit/dfa269f5f75be361730339a4b5db5c656adec903) - Update: Task 20.1 exercise includes every required step.
+
+- **PRs opened:** None yet.
+
+- **PRs merged:** None yet.
+
+- **PRs reviewed:** None for Week 10.
+
+- **Issues closed:** None yet.
+
+#### Week 11
+
+Member 4, middleware owner. Branch: [antonyshisia/week-11-relationships-auth](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/tree/antonyshisia/week-11-relationships-auth).
+
+- **Contributions:**
+  - Task 21.4: posts and comments relationship in `backend/src/models/Post.js`, `backend/src/models/Comment.js`, and `backend/src/controllers/commentsController.js`.
+  - Task 22.3: JWT `protect`, `optionalAuth`, and `restrictTo` in `backend/src/middleware/auth.js`. Creating, updating, and deleting a post requires a Bearer token. `DELETE /api/posts/:id/force` is admin only.
+
+- **Commits:**
+  - [19cb0cd](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/commit/19cb0cde98bdb1a04289c48fdd7eee3a4a99d8de) - Add: Task 21.4 posts and comments relationship.
+  - [5ceab84](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/commit/5ceab842008c7fcfd9c5642679519e295dd89359) - Add: Task 22.3 JWT auth middleware.
+
+- **PRs opened:**
+  - [#110](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/110) - Task 21.4 relationships and Task 22.3 auth middleware.
+
+- **PRs merged:** None yet.
+
+- **PRs reviewed:** None for Week 11.
+
+- **Issues closed:** None yet.
+
 ### Belinda May (@Belinda-May)
 
 #### Week 9
@@ -301,9 +357,11 @@ Checked on 20 November 2026. These pull requests are open and still need a teamm
 - Registered the Posts router in the main API router.
 - Tested both GET endpoints and their error responses.
 
-**PRs opened:** Pending.
+**PRs opened:**
+- [#84 – feat: add posts read API](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/84)
 
-**PRs reviewed:** Pending.
+**PRs merged:**
+- [#84 – feat: add posts read API](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/84)
 
 ### Josphine Moraa
 ## Week 9 – Pull Requests Opened and Closed
@@ -317,3 +375,7 @@ Checked on 20 November 2026. These pull requests are open and still need a teamm
 
 None for Week 9.
 
+**PRs reviewed and approved:**
+- [#83](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/83)
+- [#93](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/93)
+- [#94](https://github.com/Stacy-JOtieno/iyf-s12-communityhub-team-Stacy-JOtieno/pull/94)

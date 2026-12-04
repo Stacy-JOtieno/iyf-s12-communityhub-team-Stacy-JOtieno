@@ -80,6 +80,10 @@ Run the frontend tests using:
 npm test
 ```
 
+## SQL vs NoSQL
+
+Choose SQL when data is structured, relationships and constraints matter, and queries need reliable joins or transactions. Choose NoSQL when a document-oriented model fits better or data shapes change frequently; the SQLite exercise is in [sql-fundamentals.sql](backend/exercises/stephenmuchemi091-dot/sql-fundamentals.sql).
+
 ## Accessibility
 
 ### Lighthouse Accessibility Audit
@@ -115,3 +119,44 @@ Fixes in this change:
 - The document title is CommunityHub.
 
 The routed multi-page app is on the Week 9 mini-project branch. This score is for the shared frontend shell that this branch changes.
+## Week 11 – Lesson 21: Relational Databases with SQLite
+
+### Task 21.5 – SQL Exercise
+
+This exercise demonstrates how relational databases work using SQLite.
+
+**1. Creating the posts table**
+
+Created a `posts` table with the following columns:
+- `id` – Primary key.
+- `author` – Post author, required.
+- `title` – Post title, required.
+- `likes` – Number of likes, default value is 0.
+
+**2. Database validation**
+
+- Tested the `NOT NULL` constraint to prevent posts without titles.
+- Tested the `DEFAULT 0` constraint by inserting a post without specifying likes.
+- SQLite automatically assigned 0 likes.
+
+**3. SQL queries**
+
+- Retrieved all posts ordered by likes in descending order.
+- Retrieved posts belonging to a specific author.
+- Counted the number of posts for each author using `GROUP BY`.
+
+**4. Users table and JOIN**
+
+Created a `users` table with a unique username and email address. Added a `user_id` column to posts and used an SQL JOIN to retrieve post titles together with user email addresses.
+
+**5. ORM/ODM concepts**
+
+Four jobs of an ORM/ODM include:
+1. Schema management.
+2. Validation.
+3. Casting and default values.
+4. Mapping between application objects and database records.
+
+**Why choose SQL?**
+
+I would choose SQL when working with structured data that has relationships between tables. SQL provides constraints such as NOT NULL and DEFAULT to protect data directly in the database. JOINs make it easier to retrieve related information from different tables, such as posts and users.
