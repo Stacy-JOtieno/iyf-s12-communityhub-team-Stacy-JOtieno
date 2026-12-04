@@ -1,8 +1,10 @@
+
 const express = require('express');
 const router = express.Router();
 
 const postsRoutes = require('./posts');
 const usersRoutes = require('./users');
+const authRoutes = require('./auth');
 
 // API health check
 router.get('/health', (req, res) => {
@@ -13,8 +15,11 @@ router.get('/health', (req, res) => {
   });
 });
 
+// Authentication routes
+router.use('/auth', authRoutes);
+
 // Posts routes
-router.use(postsRoutes);
+router.use('/posts', postsRoutes);
 
 // Users routes
 router.use('/users', usersRoutes);
