@@ -93,6 +93,25 @@ const updatePost = async (req, res, next) => {
       });
     }
 
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Please log in to edit this post'
+    });
+  }
+
+  const currentUserId = String(req.user.id || req.user._id);
+
+  const isOwner = post.authorId
+    ? String(post.authorId) === currentUserId
+    : post.author === req.user.username;
+
+  const isAdmin = req.user.role === 'admin';
+
+  if (!isOwner && !isAdmin) {
+    return res.status(403).json({
+      success: false,
+      message: 'You are not authorized to edit this post'
     const post = await Post.findById(id);
 
     if (!post) {
@@ -154,6 +173,20 @@ const updatePost = async (req, res, next) => {
   }
 };
 
+  const { title, content } = req.body || {};
+
+  const hasUpdate =
+    title !== undefined || content !== undefined}
+
+const deletePost = (req, res) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid post ID'
+    });
+  }
 const removePost = async (req, res, next, enforceOwnership = true) => {
   try {
     const { id } = req.params;
